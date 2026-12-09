@@ -1092,7 +1092,7 @@ Dr Harold Fellermann
 <li><span class="math inline">\(1\frac{\text{molecule}}{\text{cell}} = \frac{1/N_\text{A}}{1 \text{fL}} = 1.66 \text{nM}\)</span></li>
 <li>But molecules are discrete: <span class="math inline">\(1, 2, 3, 4, \ldots\)</span></li>
 <li>If there is a <em>single</em> copy of a gene, it can only be <em>active</em> or <em>inactive</em>,<br>
-not <em>“0.88 nM active and 0.88 nM inactive”</em></li>
+not <em>“0.83 nM active and 0.83 nM inactive”</em></li>
 <li>At small volumes, assumption of continuous concentrations is no longer valid</li>
 <li>We then need to take stochastic nature of chemistry into account</li>
 </ul>
@@ -1160,7 +1160,7 @@ not <em>“0.88 nM active and 0.88 nM inactive”</em></li>
 <li>This is given by the <strong>Poisson distribution</strong>: <span class="math display">\[ P_\lambda(k) = \frac{\lambda^k}{k!} \text{e}^{-\lambda} \]</span> where <span class="math inline">\(\lambda = a_\text{Ra}\)</span> is the average rate.</li>
 </ul>
 </div>
-<div id="5d6f7835" class="cell quarto-layout-cell" data-execution_count="2" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="4a9e1784" class="cell quarto-layout-cell" data-execution_count="2" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1182,7 +1182,7 @@ not <em>“0.88 nM active and 0.88 nM inactive”</em></li>
 <li>Therefore, if <span class="math inline">\(r \in [0,1]\)</span> is a uniformly distributed random number <span class="math display">\[ \Delta t = - \frac{1}{\lambda} \ln r \]</span> will be a correct random interval until a decay happens.</li>
 </ul>
 </div>
-<div id="57982a61" class="cell quarto-layout-cell" data-execution_count="3" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="a69e5505" class="cell quarto-layout-cell" data-execution_count="3" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1303,6 +1303,57 @@ not <em>“0.88 nM active and 0.88 nM inactive”</em></li>
 <p>If necessary, however, they follow the same pattern:</p>
 <p><em>e.g.</em>, <span class="math inline">\(\ce{2 A + B -&gt; C}\)</span>, has propensity <span class="math inline">\(a = \frac 1 2 c \, n_{\ce A}(n_{\ce A}-1)n_{\ce B}\)</span></p>
 </section>
+<section id="stochastic-kinetics-reaction-propensities-2" class="slide level2">
+<h2>Stochastic Kinetics – Reaction Propensities</h2>
+<ul>
+<li><em>Stochastic rate constants</em> <span class="math inline">\(c\)</span> and <em>deterministic rate constants</em> <span class="math inline">\(k\)</span> are related – but not identical</li>
+<li><span class="math inline">\(c\)</span> measured, for example, in <span class="math inline">\(\ce{ms^{-1}}\)</span>, <span class="math inline">\(k\)</span> measured in <span class="math inline">\(\ce{Ms^{-1}}\)</span></li>
+<li>we need to convert concentrations to particle numbers: <span class="math inline">\(c = \frac{n}{V}\)</span></li>
+<li>Depends on reaction order:</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>order</th>
+<th style="text-align: right;">reaction</th>
+<th>unit of <span class="math inline">\(k\)</span></th>
+<th>conversion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0th</td>
+<td style="text-align: right;"><span class="math inline">\(\ce{-&gt; C}\)</span></td>
+<td><span class="math inline">\(\ce{Ms^{-1}}\)</span></td>
+<td><span class="math inline">\(c=k/(VN_A)\)</span></td>
+</tr>
+<tr class="even">
+<td>1st</td>
+<td style="text-align: right;"><span class="math inline">\(\ce{A -&gt; C}\)</span></td>
+<td><span class="math inline">\(\ce{s^{-1}}\)</span></td>
+<td><span class="math inline">\(c=k\)</span></td>
+</tr>
+<tr class="odd">
+<td>2nd</td>
+<td style="text-align: right;"><span class="math inline">\(\ce{A + B -&gt; C}\)</span></td>
+<td><span class="math inline">\(\ce{M^{-1}s^{-1}}\)</span></td>
+<td><span class="math inline">\(c=kVN_A\)</span></td>
+</tr>
+<tr class="even">
+<td>2nd</td>
+<td style="text-align: right;"><span class="math inline">\(\ce{2 A -&gt; C}\)</span></td>
+<td><span class="math inline">\(\ce{M^{-1}s^{-1}}\)</span></td>
+<td><span class="math inline">\(c=2kVN_A\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="gillespies-first-reaction-method" class="slide level2">
 <h2>Gillespie’s First Reaction Method</h2>
 <p>Strategy:</p>
@@ -1415,8 +1466,20 @@ not <em>“0.88 nM active and 0.88 nM inactive”</em></li>
 <p>For large volumes the SSA approaches the ODE solution</p>
 </div>
 </div>
-
 </section></section>
+<section id="summary" class="title-slide slide level1 center">
+<h1>Summary</h1>
+<ul>
+<li>Stochastic simulation is required for small system sizes</li>
+<li>if average behaviour is not sufficient</li>
+<li>Kinetics is a random walk that is <em>continuous in time</em> but <em>discrete in state space</em></li>
+<li>Gillespie’s stochastic simulation algorithm</li>
+<li>Samples wait time between reactions and picks between concurrent possible reactions</li>
+<li>Can be costly to simulate (one reaction at a time)</li>
+<li>Approaches ODE solution for large volumes</li>
+</ul>
+
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
